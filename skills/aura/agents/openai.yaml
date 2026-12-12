@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aura"
+  short_description: "Design, match, redesign, and review interfaces across platforms"
+  default_prompt: "Use $aura to design or refine this interface in the project's existing design language and toolkit."
