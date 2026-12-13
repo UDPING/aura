@@ -63,6 +63,8 @@ This is a proposed flow. The stills establish the visible controls only. Check a
 
 ## Editing pass at production size
 
+For generic styling, unsupported status claims and idle animation, compare the [editing studies](edits.png) and apply [Design judgment](judgment.md). Preserve any explicit visual target.
+
 | Symptom | First edit | Verify |
 | --- | --- | --- |
 | Everything looks like a card | Remove backgrounds from repeated rows. Align labels, values and details. Restore containment only at a change of object or interaction. | Can a reader group the rows and identify the actions? |

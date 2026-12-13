@@ -1,5 +1,7 @@
 # Visual checks against the references
 
+For a critique of generic styling, start with [Design judgment](judgment.md). Use the comparisons below to test individual visual decisions.
+
 Use one appropriate sheet when choosing or checking a design. The left crop shows the source detail. The right crop removes color and softens detail to expose competing shapes. The captions are prompts for judgment. Narrow crops may exclude controls or captions. Check the original [A](atlas.md) or [B](stills.md) board before drawing conclusions about the whole screen. Grayscale blur is a composition aid. It cannot certify contrast, accessibility or how someone will perceive the product.
 
 | Contact sheet | Compare |

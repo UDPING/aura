@@ -1,6 +1,6 @@
 ---
 name: aura
-description: Design, redesign, implement or review UI and UX across platforms, languages and toolkits. Use for design-only concepts, native apps, desktop software, mobile, web, embedded interfaces, design systems, close screenshot or motion matching and redesigns that preserve working features.
+description: Design, redesign, implement or review UI and UX across platforms and toolkits. Use for original art direction, removing generic AI styling, visual polish, design systems, native apps, web, desktop, embedded UI, close screenshot or motion matching and redesigns that preserve working features.
 ---
 
 # Aura
@@ -27,6 +27,15 @@ Understand ordinary language. The mode names are optional shortcuts. Respect the
 
 Distinguish a screenshot of the **current** product from the **target**. Resolve from captions, context and live code. If reversing them would change the job and evidence is insufficient, ask one focused question. A reference library sets the taste for an open brief. A specific target selected by the user takes precedence over that library and default styling. Preserve explicit changes the user requested.
 
+## Give the interface a reason to look this way
+
+For Create, Redesign and Review, use [Design judgment](references/judgment.md) when choosing the direction and when a result feels generic. For Match, preserve the explicit target. Apply these defaults to unspecified details.
+
+- Design from the actual object, decision and next action. Before styling, place the hardest real content. Give space to the feature that distinguishes this product. If substituting another product name makes the whole screen plausible, revisit the composition.
+- **Keep idle UI still.** Omit decorative pulsing green dots, fake live indicators, breathing glows and attention loops. Show a meaningful status where it affects a decision. Tie movement to a real event, gesture or ongoing task and define when it stops. Preserve required indicators and explicit references.
+- Avoid assembling a page from a tiny badge, generic headline, gradient words, twin buttons and equal cards. Group related content by alignment and distance first. Add surfaces for actual boundaries, controls or objects. Preserve useful density and the brand's particular character.
+- Before delivery, identify the most distracting unearned element and the most valuable missing detail. Fix the underlying cause. Check the first glance, the idle screen, an active transition and a difficult state. Keep critique internal unless requested.
+
 ## Work like a product designer
 
 Start from the decision on the screen. Keep planning internal unless the user asks for rationale or alternatives.
@@ -34,7 +43,6 @@ Start from the decision on the screen. Keep planning internal unless the user as
 - When the direction is open, look up a close structural example and a contrasting one. Sketch genuinely different arrangements before choosing. Change what occupies space and where the hand lands. Protect the most characteristic relationship as size and state change.
 - Make the ordinary parts as finished as the hero. Put the densest icon beside the widest label. Compare them in selected, inactive and focused states at actual size. Design the longest row, the first empty state and the return from an error.
 - Inspect the midpoint. For motion, compare what moves, what stays fixed and what remains legible during a reversal. For a changing color or light, verify ink against the hardest intermediate background. Use [Finish and calibration](references/finish.md) for icon construction, object modeling, light, contrast and motion analysis.
-- Break template habits. Inspect every extra title, badge, dashboard tile, gradient, decorative icon, stepper, divider and floating bar. Keep each only where it improves comprehension, operation or character. Avoid turning a gallery of separate concepts into one interface. A calm list may be the strongest design.
 - Inspect the rendered result against its reference before delivery when rendering is available. Compare first glance, edges, optical weight and the least flattering state. Correct the largest discrepancy, render again and check the interaction still works. Use the [visual checks](references/inspection.md) for a deeper pass. Never claim a visual check from source code alone.
 
 ## Use the project's visual direction

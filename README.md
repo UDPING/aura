@@ -73,6 +73,14 @@ For a close match, provide the original capture, target dimensions and state whe
 
 [Reference matching example](skills/aura/references/match-trial.png) · [Redesign example](skills/aura/references/redesign-trial.png) · [Platform guide](skills/aura/references/platforms.md) · [Motion studies](skills/aura/references/motion.md)
 
+## Editing a generic design
+
+Aura checks whether the most prominent element helps someone use or recognize the product. It avoids decorative pulsing status dots, preserves meaningful recording and progress indicators, and checks whether the interface is still honest offline.
+
+The [design judgment guide](skills/aura/references/judgment.md) explains three different edits. A traveler needs the destination and arrival time. A file browser benefits from comparison. A recording deserves distinctive cover art.
+
+![Before and after studies for travel, files and music](skills/aura/references/edits.png)
+
 ## Update
 
 For installations managed by the Skills CLI, run the matching command.
