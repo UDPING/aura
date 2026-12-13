@@ -84,16 +84,22 @@ npx skills update aura -g
 
 The first command updates a project installation and the second updates a personal one. Manual installations can replace the skill folder from the latest download.
 
-## Optional screenshot comparison
+## Optional design tools
 
-Only the local comparison tool needs Python 3 and Pillow. From the installed skill directory in a Python environment, run:
+The skill works without these tools. For local analysis, use Python 3 and Pillow from the installed skill directory. Video analysis also requires ffmpeg and ffprobe on your PATH.
 
 ```sh
 python3 -m pip install "Pillow>=9.1"
 python3 scripts/proof.py target.png render.png --diff -o comparison.png
+python3 scripts/contrast.py 151516 --background FFAF57
+python3 scripts/motion.py demo.mp4 --window 1.0 2.2 -o switch.png
 ```
 
 Use equal-sized captures for the overlay and difference map. See [visual inspection](skills/aura/references/inspection.md) for crops, thresholds and interpreting differences.
+
+The [calibration guide](skills/aura/references/finish.md) includes timing studies, icon geometry, lighting, and contrast checks over variable backgrounds. Open [Opal](skills/aura/references/lamp.html) locally to try the controls, interrupt a transition or change the light color.
+
+![Opal light preview](skills/aura/references/lamp-preview.png)
 
 ## Reference material
 

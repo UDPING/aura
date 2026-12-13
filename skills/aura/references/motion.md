@@ -1,5 +1,7 @@
 # Motion studies · 15 recordings
 
+For measured event windows, a local frame sampler and interruption models, see [Finish and calibration](finish.md).
+
 Each row shows five selected frames, read left to right. Times are seconds relative to the first decoded frame. Crops emphasize the UI. Samples bracket changes, so they cannot establish exact duration, easing, input latency or code. V numbers follow upload order. A and B refer to [earlier stills](atlas.md) and [additional stills](stills.md). Ignore filmed camera movement, editorial zooms and demo resets when specifying product behavior.
 
 ## Scales, verification and progress
