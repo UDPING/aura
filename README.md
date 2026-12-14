@@ -73,6 +73,16 @@ For a close match, provide the original capture, target dimensions and state whe
 
 [Reference matching example](skills/aura/references/match-trial.png) · [Redesign example](skills/aura/references/redesign-trial.png) · [Platform guide](skills/aura/references/platforms.md) · [Motion studies](skills/aura/references/motion.md)
 
+## How far should a redesign go?
+
+Aura chooses the [depth of a redesign](skills/aura/references/redesign.md) from the brief and the existing experience. Refinement fixes details in a strong design. Structural redesign rebuilds the layout and interactions around a useful identity. Complete creative reconstruction starts from the product requirements and creates a new visual system from scratch. Each level preserves essential behavior. An explicit match follows the supplied target.
+
+Open the [interactive comparison](skills/aura/references/dispatch.html) locally to reroute the same delivery in all four versions.
+
+Try “Rebuild this dashboard from scratch. Keep deep links, permissions, keyboard shortcuts and retry behavior. Compare the same task before and after.”
+
+The [reference collection](skills/aura/references/collection-c.md) adds 94 studies. [Motion graphics](skills/aura/references/sequence.md) continues the recordings through V30. The [control guide](skills/aura/references/controls.md) includes a [local picker](skills/aura/references/picker.html) in English, Turkish, Persian and Arabic. Open the HTML file locally with `#retry` to simulate a failed save. See [localization](skills/aura/references/locale.md) and the [18-part review](skills/aura/references/review.md) for test cases.
+
 ## Editing a generic design
 
 Aura checks whether the most prominent element helps someone use or recognize the product. It avoids decorative pulsing status dots, preserves meaningful recording and progress indicators, and checks whether the interface is still honest offline.
@@ -111,4 +121,4 @@ The [calibration guide](skills/aura/references/finish.md) includes timing studie
 
 ## Reference material
 
-The package includes annotated study boards drawn from 108 image references and 15 recordings. It uses selected frames and motion maps rather than bundling the original video files. Third-party designs, marks and artwork belong to their respective owners. Use the boards for study. No rights to reuse third-party artwork in shipped products are granted here.
+Aura indexes 202 still-image entries and 30 recordings, including repeated designs. The first 108 stills and 15 recordings have study boards. The next 94 stills and 15 recordings have text studies. Original videos are excluded. Third-party designs, marks and artwork belong to their respective owners. Use the boards for study. No rights to reuse third-party artwork in shipped products are granted here.

@@ -1,6 +1,6 @@
 ---
 name: aura
-description: Design, redesign, implement or review UI and UX across platforms and toolkits. Use for original art direction, removing generic AI styling, visual polish, design systems, native apps, web, desktop, embedded UI, close screenshot or motion matching and redesigns that preserve working features.
+description: Design, redesign, implement or review UI and UX across platforms and toolkits. Use for original art direction, removing generic AI styling, full creative reconstruction, visual polish, design systems, menus, RTL localization, native apps, web, desktop, embedded UI, close screenshot or motion matching and redesigns that preserve working features.
 ---
 
 # Aura
@@ -20,7 +20,7 @@ Understand ordinary language. The mode names are optional shortcuts. Respect the
 | Intent | Workflow |
 | --- | --- |
 | **Match** — “1:1,” “recreate this screen,” “match this animation” | Follow [Reference matching](references/match.md). Establish the target crop, scale, state and motion. Reconstruct the chosen design. Skip alternate compositions and personal embellishments. |
-| **Redesign** — “redesign my site,” “polish this app,” “modernize this screen” | Follow [Redesign](references/redesign.md) before editing. Inspect the current experience, preserve working behavior, improve the requested surfaces and verify the same tasks afterward. Treat a visual refresh as the default scope. |
+| **Redesign** — “redesign my site,” “polish this app,” “modernize this screen” | Follow [Redesign](references/redesign.md) before editing. Choose refinement, structural redesign or complete creative reconstruction independently. Replace a failed direction from scratch within scope. Preserve product contracts and replay the same tasks. |
 | **Redesign + Match** — “make my app look exactly like this” | Use both guides. The existing product supplies real content, actions and constraints. The chosen reference supplies appearance and specified movement. Match corresponding regions closely and adapt only where needed. |
 | **Create** — new concept, “in this style,” “inspired by these” | Use [Art direction and critique](references/direction.md). Translate the strongest relationships into an original composition. |
 | **Review** — audit, critique, compare | Use [Visual checks](references/inspection.md) and the applicable guide. Report observed discrepancies, their effect and concrete repairs. |
@@ -47,12 +47,14 @@ Start from the decision on the screen. Keep planning internal unless the user as
 
 ## Use the project's visual direction
 
-Use [Design decisions](references/design.md) for composition, system sizing and state patterns. For a narrow edit, use the relevant section. Apply explicit user direction and the host product's conventions first.
+Use [Design decisions](references/design.md) for composition, system sizing and state patterns. For a narrow edit, use the relevant section. Honor explicit direction and platform requirements. For a reconstruction establish new product conventions.
 
 | Design question | What to inspect |
 | --- | --- |
-| How should the screen or flow be composed? | [Collection A](references/atlas.md) for screens and task states, [Collection B](references/stills.md) for navigation, controls, widgets and visual variation. Use original captures for measurements when available. Boards are reduced previews. |
+| How should the screen or flow be composed? | [Collection A](references/atlas.md) for screens and task states, [Collection B](references/stills.md) for navigation and widgets, [Collection C](references/collection-c.md) for controls, identity, data and flows. Use original captures for measurements when available. Boards are reduced previews. |
 | How can it feel distinctive and precise? | Use [Color, optics and proportion](references/craft.md) for palette development, measured contrasts, icon construction and responsive sizing. Choose a product-specific visual idea and test it in grayscale, at small size and at the hardest content extreme. |
+| How should controls behave across languages? | Use [Menus and controls](references/controls.md), [Localization](references/locale.md) and the [multilingual picker](references/picker.html). |
+| How should graphics change with state? | See [Motion graphics and V16–30](references/sequence.md) for staging, continuity and interruption. |
 | What should move? | Use [Motion studies](references/motion.md) for gesture math and reduced motion. For a supplied recording isolate the relevant event and inspect its strongest changes with the [timing guide](references/finish.md#locate-the-meaningful-frames). |
 | How should an object respond? | Try [Opal](references/lamp.html). Direct input tracks immediately, discrete changes settle and a reversal starts at the displayed state. Keep geometry, light and controls independently adjustable. |
 | How do these decisions fit together? | Compare [one selector in three toolkits](references/platform-trial.png). For direct manipulation, [Moonrise Bay](references/tide.html) shows how a single simulated height drives a chart, waterline and reading. These examples illustrate design relationships only. |
@@ -76,7 +78,7 @@ Use the boards as study material. Keep reference artwork and personal details ou
 
 ## Start with the flow
 
-- Inspect the existing product, design system, and neighboring flows when available. Preserve familiar behavior and useful patterns. Apply the smallest change that resolves the user's problem.
+- Inspect the existing product, design system, and neighboring flows when available. Preserve essential outcomes and explicit constraints. Reassess inherited patterns against the task.
 - Identify the task, the user's starting point, the primary action, and how the user knows they succeeded. Define the navigation and recovery path before choosing the layout.
 - Use realistic content and work through the states that affect the task. Include empty, pending, error, disabled, and completion states where applicable. Keep user input through recoverable failures. Offer undo for reversible actions and use confirmation for consequential irreversible actions.
 - For a new design, choose one coherent direction from the product's purpose and audience. Carry that direction through type, color, density, iconography, and interaction.
@@ -96,4 +98,4 @@ Use the boards as study material. Keep reference artwork and personal details ou
 - **Implement** — Work in the existing stack and reuse its components and tokens where they fit. Make the flow usable with representative data. Build and exercise the real target where possible. Distinguish model tests, snapshots, simulated input and live device testing.
 - **Review** — Walk the primary task and a recovery path. Prioritize issues by impact and tie each finding to a specific screen, state, or interaction. Include a concrete fix and distinguish observed defects from design judgments.
 
-Before delivery, check the most relevant compact and expanded layouts, key interaction states, and accessibility settings. Use screenshots to inspect hierarchy, alignment, and clipping. Use an interactive run to check focus, scrolling, motion, and recovery. Report verification limits plainly.
+Use the [18-part review](references/review.md) to find and fix the largest remaining failure. Before delivery, check the most relevant compact and expanded layouts, key interaction states, and accessibility settings. Use screenshots to inspect hierarchy, alignment, and clipping. Use an interactive run to check focus, scrolling, motion, and recovery. Report verification limits plainly.

@@ -2,16 +2,19 @@
 
 A redesign succeeds when the new experience solves the stated visual or usability problem and the user can still accomplish the intended tasks. Preserve the user's explicit constraints and any intentional changes. Follow this guide for an existing product even if the request also supplies a precise [visual target](match.md).
 
-## Establish the scope
+## Choose the intervention independently
 
-| Request | Change | Keep unless explicitly in scope |
+Separate **scope** (which surfaces may change) from **depth** (how much of their design should survive). A single dropdown can need complete reconstruction. A whole app can need refinement. Honor an explicit level, retained brand, limited polish request or behavior constraint. For an exact target, [match it](match.md) and use the parity checks below. For inspiration, choose freely. A review ends with a recommendation. A design-only task ends with designs and interaction specifications.
+
+Inspect first. For an open redesign, pick the level from the evidence without asking the user to classify it. State the main failure and what the intervention should improve. Test these questions in order.
+
+| Level | Decision | Work |
 | --- | --- | --- |
-| Polish or refresh | Typography, optical alignment, contrast, surfaces, responsive spacing, icon treatment, feedback | Information architecture, reading sequence, feature visibility, identity and interaction model |
-| Redesign | Hierarchy, composition, grouping, layout and controls within the requested surface. Make a meaningful visual change. | Content, routes, outcomes, supported capabilities, brand assets and familiar entry points |
-| Rethink a flow | Reorder or combine steps where the brief authorizes it. Map old entry, exit and recovery paths to new ones. | Data integrity, permissions, existing commitments and ways to complete every retained task |
-| Redesign to a target | Match equivalent regions closely. Use the user's existing data throughout. | Product behavior and required content missing from the example |
+| **1 · Refinement** | Would fixing local defects leave a distinctive, usable design with the right reading and action order? | Retain the composition and identity. Correct type, spacing, optical alignment, palette, states, feedback and motion where they fail. |
+| **2 · Structural redesign** | Does a recognizable identity still serve the audience while grouping, navigation, component boundaries or interaction obstruct the task? | Keep the useful identity. Reorganize information, replace layouts and components, and redesign the paths through them. |
+| **3 · Complete creative reconstruction** | Would the rebuilt structure still look interchangeable, dated or incoherent? Is the visual premise itself wrong for this product? | Start from a blank composition and the product contract. Author a new direction, information architecture, visual system, component family and interaction language. Replace every inherited presentation decision that fails it. |
 
-Use the narrowest interpretation that satisfies the actual request. A request to change layout permits structural changes to the view. A request to improve a single screen need not affect a shared component everywhere. Respect explicit removal or rebranding instructions. Diagnose existing defects separately so they are not silently carried over as intentional behavior.
+Look for causes. Strip away decoration and read the screen with real data. Equal cards hiding priorities, unrelated type scales, conflicting color meanings, elaborate menus for routine actions, repeated workarounds and expensive effects over weak content are evidence. One unfashionable color alone says little. When repeated edits leave the same failure, revisit the level immediately. Ignore time invested, including your own previous attempts. If the brief limits changes, complete the allowed work and explain any remaining structural problem.
 
 ## Inspect before editing
 
@@ -33,6 +36,27 @@ For a complex surface keep a small internal table. Include the legacy control or
 | Form saves edited data with validation | Regroup fields. Retain the form, names, error associations and submit handler | Invalid input keeps values and exposes the error. Correcting it sends the same payload once. On failure retain edits and allow retry. |
 | App sheet edits a selected item | Use the platform sheet and existing model binding | Cancel leaves the item unchanged. Save updates the selected item. Restore focus, selection and scroll on return. |
 | A restricted action is hidden for viewers | Style the authorized action in its existing permission boundary | Check both account types with safe fixtures. The new view never invents or bypasses authorization. |
+
+## Rebuild from the task
+
+1. **Write the product contract.** Identify user, context, decision, success and interruption. Map entries to outcomes below the presentation layer. Include data relationships, business rules, integrations, platform support and accessibility. Separate mandatory constraints from accidents of the old layout.
+2. **Design without the old shell.** For level 3, close the screenshot. Sketch two different ways to organize the hardest task with the same data. Change the dominant object, reading path and place of action. Draw the dense, empty and failed states too. Choose by task clarity, effort, identity and recovery. A new palette on the same generic arrangement fails this test.
+3. **Build a system around the choice.** Set content order, responsive rails, type roles and script fallbacks, spacing rhythm, color meanings, icon family and material boundaries. Specify how repeated components compose and who owns each state. Revisit navigation, [menus and controls](controls.md), shortcuts, gestures and feedback. Give transitions a source, destination, interruption rule and reduced equivalent.
+4. **Complete the requested surface.** Build a working slice first, then finish every affected route, variant, overlay and recovery path. Migrate callers before retiring obsolete presentation code. Keep existing services connected. Check the [delivery matrix](review.md) against the original. If the task remains buried or the new identity could belong to any product, replace the weak idea and compare again.
+
+### One task at three depths
+
+Open the [interactive comparison](dispatch.html) locally. Switch between Original and the three levels without resetting data. The fixture is in memory and English only. It illustrates the decision, simulated permissions and save behavior. It has no live dispatch integration.
+
+Consider a dispatcher choosing which late delivery to reroute. Use the same fixture with two late jobs, one blocked job, an assigned driver and a failed save.
+
+- **1** — The existing route list already answers who is late and why. Align ETA digits, disambiguate blocked and late icons, and retain focus on retry.
+- **2** — The carrier's typography, map symbols and colors are recognizable, but separate driver cards hide conflicts. Group by departure, align promised and predicted times, and put reroute beside the selected stop. On narrow screens open detail with a return to that stop.
+- **3** — A generic dashboard of scores and glass tiles makes the dispatcher calculate risk manually. Compare a geographic dispatch map with a deadline queue. If the key decision is time remaining, build the queue around a shared deadline line. Give each row a time span crossing that line, a signed delay and a reason. Use tabular numerals, quiet route labels and a distinct blocked pattern. Reuse the line in detail to preview the revised arrival. Replace the global action menu with scoped alternatives and a review step before committing. Keep a map available for geographic decisions. In reduced motion swap the preview in place.
+
+Enable **Fail next save**, reroute Market hall and retry. Expect a single change to R-205 with driver D-12 and ETA 14:29. Try Viewer access and the blocked West pier job. Reset the fixture before each comparison.
+
+Replay the same scenario. Can the dispatcher identify the correct job without opening every detail, tell a preview from a saved route and retry without losing the driver? Check the submitted job and driver IDs, permissions and the resulting dispatch event. Compare actual steps, errors, legibility and recognizable character. A prettier queue that silently changes assignments fails.
 
 ## Redesign the view
 

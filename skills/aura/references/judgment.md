@@ -63,4 +63,4 @@ After the interface settles, watch it without touching it. For each moving pixel
 
 ## Delivery check
 
-In a review, cite the region, the consequence for a user and the smallest effective edit. Name a detail worth protecting. Distinguish an observed defect, a plausible risk and a taste preference. For implementation, make the correction and compare the result under the same conditions. Never claim an interface feels human based on a checklist or a similarity percentage.
+In a review, cite the region, the consequence for a user and the appropriate [redesign level](redesign.md). Identify any detail worth protecting. Distinguish an observed defect, a plausible risk and a taste preference. For implementation, make the correction and compare the result under the same conditions. Never claim an interface feels human based on a checklist or a similarity percentage.

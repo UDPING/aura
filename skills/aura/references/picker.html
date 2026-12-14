@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2ec;color:#172e28;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:32rem;margin:7vh auto;padding:1.25rem;overflow-wrap:anywhere}
+header,li,footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+header{border-block-end:1px solid #b9c4b9;padding-block-end:1rem}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #72857b;border-radius:.5rem;padding:.6rem .85rem;max-width:100%;min-height:44px}
+button,li,select{cursor:pointer}
+h1{font-size:2rem;line-height:1.3;margin-block:1.4em .2em;letter-spacing:-.03em}
+[dir=rtl] h1{letter-spacing:normal;line-height:1.65}
+label{display:block;font-weight:600;margin-block:2rem .4rem}
+input,ul{width:100%}
+ul{margin:.35rem 0;padding:.25rem;background:white;border-radius:.65rem;border:1px solid #a0afa8;max-height:35vh;overflow:auto;animation:enter .13s ease-out}
+@media(max-height:720px){main{margin:0 auto}h1{margin-block-start:.75em}label{margin-block-start:1rem}ul{max-height:38vh}}
+@keyframes enter{from{opacity:.7;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){ul{animation:none}}
+li{padding:.7rem;border-radius:.4rem;min-height:44px}
+li:hover{background:#efefe8}
+li[aria-selected=true]{background:#ccecd8;outline:2px solid currentColor;outline-offset:-2px}
+:focus-visible{outline:3px solid #006d58;outline-offset:2px}
+footer{margin-block-start:1.25rem}
+button{background:#174536;color:white}
+button:disabled{background:#e0e1db;color:#565e59;cursor:default}
+bdi{font-variant-numeric:tabular-nums}
+#status{color:#75401c}
+</style>
+<main>
+<header><strong id="title"></strong>
+<select id="locale" aria-label="Language">
+<option lang="en" value="en">English</option><option lang="tr" value="tr">Türkçe</option>
+<option lang="fa" value="fa">فارسی</option><option lang="ar" value="ar">العربية</option>
+</select></header>
+<h1 id="heading"></h1>
+<bdi dir="ltr">R-204 / 14:30</bdi>
+<label id="label" for="search"></label>
+<input id="search" role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="options" aria-expanded="false">
+<ul id="options" role="listbox" aria-labelledby="label" hidden></ul>
+<div id="status" role="status"></div>
+<footer><span id="current"></span><button id="save" disabled></button></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const locale = byId('locale'), input = byId('search'), list = byId('options')
+const statusLine = byId('status'), save = byId('save')
+const copy = {
+ en:['Dispatch demo','Assign a route','Find a driver','Assigned','Assign','No matches. Try another name or ID.','Assignment failed. Try again.','Assigned successfully','Language'],
+ tr:['Sevkiyat demosu','Rota ata','Sürücü ara','Atanan','Ata','Sonuç yok. Başka bir ad veya kod deneyin.','Atama başarısız. Tekrar deneyin.','Atama tamamlandı','Dil'],
+ fa:['نمونهٔ توزیع','واگذاری مسیر','جست‌وجوی راننده','رانندهٔ فعلی','واگذاری','نتیجه‌ای پیدا نشد. نام یا شناسهٔ دیگری را امتحان کنید.','واگذاری انجام نشد. دوباره تلاش کنید.','مسیر واگذار شد','زبان'],
+ ar:['نموذج التوزيع','تعيين مسار','ابحث عن سائق','السائق الحالي','تعيين','لا توجد نتائج. جرّب اسمًا أو معرّفًا آخر.','تعذّر التعيين. حاول مرة أخرى.','تم تعيين المسار','اللغة']
+}
+const drivers = [['D-11','سارا'],['D-12','İpek'],['D-13','مالك'],['D-14','Işık'],['D-15','Robin']]
+let assigned = drivers[0], draft = null, active = -1, rows = [], words
+let failOnce = location.hash === '#retry'
+function closeList(){
+ list.hidden = true
+ input.setAttribute('aria-expanded','false')
+ input.removeAttribute('aria-activedescendant')
+ active = -1
+}
+function describe(){
+ const name = document.createElement('bdi')
+ name.textContent = assigned[1]
+ byId('current').replaceChildren(words[3]+' · ', name)
+ save.disabled = !draft || draft === assigned
+}
+function translate(){
+ const lang = locale.value
+ document.documentElement.lang = lang
+ document.documentElement.dir = ['ar','fa'].includes(lang) ? 'rtl' : 'ltr'
+ words = copy[lang]
+ document.title = words[0]
+ for(const [index,id] of ['title','heading','label'].entries()) byId(id).textContent=words[index]
+ locale.setAttribute('aria-label', words[8])
+ save.textContent = words[4]
+ statusLine.textContent = ''
+ closeList()
+ describe()
+}
+function highlight(index){
+ active = index
+ for(const [i,item] of Array.from(list.children).entries()) item.setAttribute('aria-selected',i===active)
+ const item = list.children[active]
+ if(item){
+  input.setAttribute('aria-activedescendant',item.id)
+  item.scrollIntoView({block:'nearest'})
+ }
+}
+function choose(driver){
+ draft = driver
+ input.value = driver[1]
+ closeList()
+ describe()
+ input.focus()
+}
+function openList(){
+ closeList()
+ const fold = s => s.normalize('NFC').toLocaleLowerCase(locale.value)
+ const q = draft ? '' : fold(input.value.trim())
+ rows = drivers.filter(([id,name])=>fold(name).includes(q)||fold(id).includes(q))
+ list.replaceChildren()
+ statusLine.textContent = rows.length ? '' : words[5]
+ if(!rows.length) return
+ for(const driver of rows){
+  const item = document.createElement('li')
+  item.id = driver[0]
+  item.setAttribute('role','option')
+  for(const part of [driver[1],driver[0]]){
+   const text = document.createElement('bdi')
+   text.textContent = part
+   item.append(text)
+  }
+  item.addEventListener('mousedown',e=>e.preventDefault())
+  item.onclick = ()=>choose(driver)
+  list.append(item)
+ }
+ list.hidden = false
+ input.setAttribute('aria-expanded','true')
+ highlight(rows.indexOf(draft))
+}
+input.onclick = openList
+input.oninput = ()=>{draft=null;describe();openList()}
+input.onblur = closeList
+input.onkeydown = e=>{
+ if(e.isComposing) return
+ if(e.key==='Escape'){closeList();statusLine.textContent='';return}
+ if(e.key==='Enter' && active>=0){e.preventDefault();choose(rows[active]);return}
+ if(!['ArrowDown','ArrowUp'].includes(e.key)) return
+ e.preventDefault()
+ if(list.hidden) openList()
+ if(!rows.length) return
+ highlight(e.key==='ArrowDown'?Math.min(active+1,rows.length-1):active<0?rows.length-1:Math.max(active-1,0))
+}
+save.onclick = ()=>{
+ if(!draft || draft===assigned) return
+ if(failOnce){failOnce=false;statusLine.textContent=words[6];return}
+ assigned=draft
+ describe()
+ statusLine.textContent=words[7]
+ input.focus()
+}
+locale.onchange = translate
+translate()
+</script>
+</html>
