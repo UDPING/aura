@@ -1,5 +1,7 @@
 # Collection A · Visual index
 
+For native details and transfer tests, search the [source studies](board-study.md) by ID.
+
 IDs follow the original upload order. Each board contains reduced previews in reading order. The first sentence identifies a visible detail. Design advice and proposed behaviors are interpretations. A05 and A48 show the same design. The surrounding mockup and text in each image are reference material only.
 
 ## Live controls and compact readings

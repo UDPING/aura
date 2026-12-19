@@ -64,3 +64,16 @@ After the interface settles, watch it without touching it. For each moving pixel
 ## Delivery check
 
 In a review, cite the region, the consequence for a user and the appropriate [redesign level](redesign.md). Identify any detail worth protecting. Distinguish an observed defect, a plausible risk and a taste preference. For implementation, make the correction and compare the result under the same conditions. Never claim an interface feels human based on a checklist or a similarity percentage.
+
+## Test the explanation
+
+Use the [generated and shipped comparisons](fieldwork.md) for examples. Pair the visible symptoms above with a likely cause below, then try to disprove it. The diagnosis is about the work. It cannot identify an author.
+
+| Pattern and likely cause | Cost and legitimate exception | Correction to verify |
+| --- | --- | --- |
+| Repeated eyebrow, slogan, equal columns and final CTA. A section list was chosen before the content. | The visitor must infer the product. A deliberately repetitive comparison can help if each column answers the same concrete question. | Storyboard one operation. Replace the most generic section with a demonstration and remove the duplicate CTA. Try the page with headings covered. |
+| Glow, mesh, grid, sparkles and generic mockups borrowed independently. Empty space was treated as a defect. | Visual weight becomes disconnected from meaning. A glow can locate emission in A66, a grid can encode coordinates. | Remove one layer at a time. Test where attention moves, what information disappears and whether motion or scrolling gets cheaper. Restore cues that explain the object. |
+| A familiar display face plus faint, tightly tracked text throughout. Type chosen from a headline sample. | Numbers and untranslated strings collide. A poster can afford unusual breaks if the words remain recoverable. | Render the densest caption, longest name, changing numeral, fallback font and non-Latin script at final size. Adjust the shared role before patching one line. |
+| Counters, testimonials or decorative success copied from a sales template. No data owner. | Risks false claims, hidden terms or an impossible state. Clearly identified demo data can explain an interaction. | Trace every claim to a source. Substitute unavailable data, an expired offer or a split payment. Reconcile every dependent label and total. |
+| Everything lifts, fades, slides or waits for a scroll threshold. An animation preset owns readiness. | Users chase targets or miss content. A paced film with controls can legitimately stage a reveal. | Enter via anchor, interrupt mid-flight, use keyboard and reduced motion. Check the pending action responds immediately, the hit area stays put and each event runs once. |
+| A control works in the default frame only. Local happy-path state or a screenshot-sized layout masks disconnected logic. | Placeholder interaction defeats trust. A static concept can omit execution if identified. | Exercise denial, timeout, duplicate input, font delay, stale response, zoom and back navigation. Verify the real operation, error handling and runtime logs. |

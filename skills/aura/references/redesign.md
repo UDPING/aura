@@ -16,6 +16,13 @@ Inspect first. For an open redesign, pick the level from the evidence without as
 
 Look for causes. Strip away decoration and read the screen with real data. Equal cards hiding priorities, unrelated type scales, conflicting color meanings, elaborate menus for routine actions, repeated workarounds and expensive effects over weak content are evidence. One unfashionable color alone says little. When repeated edits leave the same failure, revisit the level immediately. Ignore time invested, including your own previous attempts. If the brief limits changes, complete the allowed work and explain any remaining structural problem.
 
+### Decide which evidence wins
+
+- **Excellent brand, unusable flow.** Keep the specific identity and rebuild the structure. If a fixed brand constrains a complete rebuild, treat its required assets as inputs to a new system.
+- **Clear task, wrong visual premise.** A generic presentation can warrant level 3 even if the task already works. An explicit request to start over does not require proving a usability defect.
+- **Strong screenshot, fragile behavior.** Try the open menu, long label, asynchronous refresh and keyboard path. Correct the broken interaction at its owner. A broad visual replacement may leave the actual fault intact.
+- **Mixed brief.** Lock the named regions of an exact target. Diagnose the other regions independently. If the request is only to fix a bug or review the product, respect that boundary.
+
 ## Inspect before editing
 
 1. Locate the real screen, layout shell, shared components, tokens, fonts, assets and state ownership. Check working changes, project instructions, available tests and representative adjacent screens. Work with the existing stack and preserve unrelated edits.
@@ -46,17 +53,20 @@ For a complex surface keep a small internal table. Include the legacy control or
 
 ### One task at three depths
 
-Open the [interactive comparison](dispatch.html) locally. Switch between Original and the three levels without resetting data. The fixture is in memory and English only. It illustrates the decision, simulated permissions and save behavior. It has no live dispatch integration.
+Open the [interactive comparison](dispatch.html) locally. A dispatcher must identify the largest actionable delay and review the effect of a detour. The English demo uses synthetic in-memory data, a schematic map and simulated permissions. The four versions share the same commands and fixture. Switch views during a comparison to retain the data. Reset between independent runs.
 
-Consider a dispatcher choosing which late delivery to reroute. Use the same fixture with two late jobs, one blocked job, an assigned driver and a failed save.
+| Version | What changes | What it still costs |
+| --- | --- | --- |
+| Original | Three cards show due time, ETA and a general status. Open a job to see detours. | A dispatcher has to subtract two times in each card to rank the jobs. |
+| 1 · Refinement | Retain the cards. Add signed delays, align the times and clarify states. | The user still scans in delivery order. Stop here if the purpose is checking one known job. |
+| 2 · Structural redesign | Keep the blue identity. Order actionable jobs by delay, separate blocked jobs and align the comparison columns on wide windows. | The user opens a dialog for each route to inspect its alternatives. |
+| 3 · Complete creative reconstruction | A deadline line aligns the bars. A hatched exception stays visible. Select a row to compare paths and arrival times before reviewing the change. On small screens move focus to the details and offer a return to the same job. | A permanent detail pane consumes space. Keep it only when comparing detours is central to the job. |
 
-- **1** — The existing route list already answers who is late and why. Align ETA digits, disambiguate blocked and late icons, and retain focus on retry.
-- **2** — The carrier's typography, map symbols and colors are recognizable, but separate driver cards hide conflicts. Group by departure, align promised and predicted times, and put reroute beside the selected stop. On narrow screens open detail with a return to that stop.
-- **3** — A generic dashboard of scores and glass tiles makes the dispatcher calculate risk manually. Compare a geographic dispatch map with a deadline queue. If the key decision is time remaining, build the queue around a shared deadline line. Give each row a time span crossing that line, a signed delay and a reason. Use tabular numerals, quiet route labels and a distinct blocked pattern. Reuse the line in detail to preview the revised arrival. Replace the global action menu with scoped alternatives and a review step before committing. Keep a map available for geographic decisions. In reduced motion swap the preview in place.
+The original question concerns **time**. A map-first layout would make the operator search for delays among labels. Use the map for the second question, which streets change. If the real task were finding all stops affected by a closure, start with geography and test that decision with a different fixture.
 
-Enable **Fail next save**, reroute Market hall and retry. Expect a single change to R-205 with driver D-12 and ETA 14:29. Try Viewer access and the blocked West pier job. Reset the fixture before each comparison.
+**Replay the contract.** Use Market hall, R-205, due at 14:25 with ETA 14:51. Choose Canal Street to see 14:39. Cancel before committing. The board still shows 14:51. Enable **Fail next save** on the board. In the original and levels 1–2, reopen the Market hall dialog and choose South bridge. In level 3, choose South bridge in the detail pane and open **Review reroute**. Confirm the change. After failure, keep the chosen route and driver D-12. Retry once. Expect a single change to 14:29, still four minutes late. Check the Museum detour that crosses the deadline. Viewer access and the blocked West pier job allow no reroutes. In the reconstruction, inspection remains available even when commitment is unavailable.
 
-Replay the same scenario. Can the dispatcher identify the correct job without opening every detail, tell a preview from a saved route and retry without losing the driver? Check the submitted job and driver IDs, permissions and the resulting dispatch event. Compare actual steps, errors, legibility and recognizable character. A prettier queue that silently changes assignments fails.
+These examples illustrate possible interventions on the same data. Choose the one that solves the actual problem. For an explicit level 3 request, carry the reconstruction through the full scope even if earlier levels also improve the baseline.
 
 ## Redesign the view
 
@@ -70,7 +80,7 @@ Replay the same scenario. Can the dispatcher identify the correct job without op
 
 [Compare the original and redesigned booking test](redesign-trial.png). The same date, room, time zone, unavailable slot, session field, reservation action and history remain in the new design. The date mark summarizes a single day. Each time is still a radio choice. A screenshot cannot prove persistence. Replay a reservation, reload, attempt a duplicate and retry another time with the original session name retained.
 
-Suppose an existing scheduling screen has a date selector, duration, time zone, a waitlist and a confirm action. B05 shows dates and available times only. Carry over its independent selection outline, availability marks and shared outside rails. Let the real data determine the count. With five dates use the five-column rhythm when it fits. With a single fixed date, show it as context and give the real time choices the interactive emphasis. Keep the time zone next to the times, the duration by the summary and the waitlist reachable when full. Derive checks from actual availability, with a legend or accessible label if needed. Test when the last time is taken. Keep the chosen date on retry. Let long time formats use fewer columns. Do not invent a booked state from the reference.
+Suppose an existing scheduling screen has a date selector, duration, time zone, a waitlist and a confirm action. B05 shows dates and times with an outline and status marks. It cannot establish the meaning of a check. For this example, use the outline for selection and checks for availability only if consistent with the product. Preserve the shared outside edges. Let the real data determine the count. With five dates use the five-column rhythm when it fits. With a single fixed date, show it as context and give the real time choices the interactive emphasis. Keep the time zone next to the times, the duration by the summary and the waitlist reachable when full. Derive checks from actual availability, with a legend or accessible label if needed. Test when the last time is taken. Keep the chosen date on retry. Let long time formats use fewer columns. Do not invent a booked state from the reference.
 
 When space is tight, remove ornament first. Then reflow content, expand the screen or use an existing disclosure for secondary detail. Preserve discoverability and access. If the requested change truly conflicts with an essential workflow and neither interpretation is clear, explain the concrete conflict and ask about that decision only.
 

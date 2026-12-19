@@ -1,4 +1,4 @@
 interface:
   display_name: "Aura"
-  short_description: "Design, match, redesign, and review interfaces across platforms"
-  default_prompt: "Use $aura to design or redesign this interface in the target toolkit. Choose the depth from the evidence and preserve essential workflows."
+  short_description: "Design, match, rebuild and test interfaces and motion"
+  default_prompt: "Use $aura for this UI task. Follow my scope and target medium, preserve essential behavior, and verify the result against the brief."

@@ -42,7 +42,7 @@ For an unfamiliar target, locate its equivalent of layout, type, drawing, events
 
 ## Compare rendered outcomes
 
-[See the selector study in SwiftUI, Rust egui and Next.js](platform-trial.png). The first row shows a 390-wide selector at rest. The second selects 9:00 AM. The third uses 320 width after moving to another date and clearing the slot. The columns share the B05 idea. The selected-time treatment is a proposed extension.
+[See the selector study in SwiftUI, Rust egui and Next.js](platform-trial.png). The first row shows a 390-wide selector at rest. The second selects 9:00 AM. The third uses 320 width after moving to another date and clearing the slot. This is an adaptation of B05. It assigns availability to checks and selection to the outline. The still alone cannot establish their meanings. The selected-time treatment is a proposed extension. For reference proportions see [the source and preview comparison](craft.md#measure-relationships-then-recompose).
 
 - At 390 logical units, 20 side insets leave 350. Four gaps of 14 leave 294 for five date targets, or 58.8 each. Two gaps of 12 leave 326 for three time targets, or about 108.7 each. At 320, using 12-unit date gaps leaves 46.4 each. Calculate from total available width. Round actual edges at device scale to keep the last rail aligned.
 - Match the baseline and visible digit mass in the final rendering. In the trial, the default egui proportional face made dates and times appear substantially lighter. Selecting a stronger face and retuning the sizes brought the hierarchy closer. A nominal weight number alone cannot guarantee perceived parity.
@@ -56,3 +56,25 @@ For an unfamiliar target, locate its equivalent of layout, type, drawing, events
 Run the project's existing validation and build paths where available. Unit tests check state rules. A native preview or rendered screenshot checks layout. Simulated input checks interactions under that environment. Physical hardware may still be necessary for haptics, touch reach, performance, sensors and display behavior. Name which levels actually ran.
 
 For a visual redesign, use equal-state before and after captures from the target renderer. For a precise match, use the [fidelity process](match.md). For multiple platforms compare at equivalent states and apparent scale. Preserve task outcomes and native behavior even where window controls, navigation, text metrics and input differ.
+
+## Apple platform decisions
+
+Start with the target OS version, native component and actual input device. Inspect system behavior before adding custom styling. Keep these decisions local to Apple platforms.
+
+- **Hierarchy and space.** Use [layout guides and safe areas](https://developer.apple.com/design/human-interface-guidelines/layout) for content and interaction. Let a background continue under chrome, keep the subject and actionable content clear. Resize a window with both sidebar and inspector present. When space narrows, preserve selection as a detail pane becomes a destination. On [macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), expose frequent commands through menus and keyboard equivalents. Restore focus in the correct window.
+- **Touch, pointer and focus.** The [accessibility guide](https://developer.apple.com/design/human-interface-guidelines/accessibility) distinguishes default control sizes from minimums. Start from the platform defaults, including 44 × 44 pt on iOS, iPadOS and watchOS, 28 × 28 pt on macOS, 66 × 66 pt on tvOS and 60 × 60 pt on visionOS. Test actual activation regions, spacing, keyboard access, focus order and VoiceOver actions independently of the drawn glyph. Keep a direct alternative to gestures.
+- **Type and color.** Use [text styles](https://developer.apple.com/design/human-interface-guidelines/typography) and [semantic color roles](https://developer.apple.com/design/human-interface-guidelines/color). At large accessibility sizes, stack the time and destination, wrap the reason, and leave the decision and its consequence together. Check light, dark and increased contrast. Retain an independent status cue in Differentiate Without Color.
+- **Material.** On supported systems use [Liquid Glass](https://developer.apple.com/design/human-interface-guidelines/materials) for the functional navigation and control layer. Let scrolling content reveal the separation. Keep reading surfaces and nested rows stable. Prefer standard materials within content. Check edges against light, dark and photographically busy backgrounds, Reduce Transparency and earlier supported OS versions.
+- **Feedback.** Prefer system [motion](https://developer.apple.com/design/human-interface-guidelines/motion). Test interruption, Reduce Motion, return from background and changing input between touch and pointer. If dismissal changes the underlying task, place focus at the result. For cancellation restore the initiating context.
+
+### Test the same change through different renderers
+
+A selected delivery is identified by route ID. Reordering rows after a save must never retarget a pending edit. Test a failed save followed by a retry and a second selection while the first response is delayed.
+
+| Rendering model | Implementation choice | Regression to exercise |
+| --- | --- | --- |
+| Declarative component tree | Own the draft above the transient pane, key rows by route ID and attach request identity to completion. | Switch between one and two panes mid-edit. Verify draft, focus and scroll restoration. |
+| Immediate mode | Keep model and popup identity stable between frames. Consume the activation once. Request repaint while changing. | Hold a key through multiple paints. Count the intended mutation once and verify idle rendering settles. |
+| Retained widgets or recycled cells | Bind events to model identity. Clear stale state during reuse and update on the UI thread. | Sort with a menu open. Confirm the original object or invalidate the menu if it disappeared. |
+| Custom drawing or constrained hardware | Derive paint, hit and accessibility bounds from one measured layout. Provide next, previous, accept and back without touch. | Change scale or rotate. Hit the first and last target, reverse the selection and confirm the spoken value. |
+| Design artifact | Show the same named instance in the list, preview, failed save and receipt. Specify how selection follows reordering. | Trace the ID, ETA and driver across every variant. Flag runtime behavior for verification. |

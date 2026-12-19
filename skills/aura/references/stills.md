@@ -1,5 +1,7 @@
 # Collection B · Look up a design problem
 
+For native details and transfer tests, search the [source studies](board-study.md) by ID.
+
 Use the numbered previews in reading order. A refers to the [first collection](atlas.md). V refers to [recorded motion](motion.md). The visible cue comes first, followed by a design recommendation. Treat names, figures and graphic assets as examples only.
 
 ## Placement, selection and density

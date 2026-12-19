@@ -2,13 +2,23 @@
 
 A UI and UX design skill for coding agents. Design a new interface, match a screenshot or motion reference, redesign an existing product, or critique a working screen.
 
-Aura starts with the user's task and the target device. It can deliver a design without code or implement it in the project's existing toolkit.
+Start with an actual task, a target surface and the scope of change. Aura can deliver a design specification, working prototype, critique or implementation in the project's existing toolkit. [Browse the decision index](skills/aura/references/index.md) to find relevant examples without loading the entire collection.
 
 ![One date selector rendered with SwiftUI, Rust egui and Next.js in three states](skills/aura/references/platform-trial.png)
 
 ## Install
 
 With Node.js and npx available, run this in the project where you want Aura. Choose one command.
+
+**From a local checkout**
+
+Use the checkout path to install the exact local revision into a separate project. Run the first command at the repository root. The remote commands below install the published revision.
+
+```sh
+source_dir="$PWD"
+cd /path/to/your/project
+npx skills add "$source_dir" --skill aura -a codex claude-code
+```
 
 **Codex and Claude Code**
 
@@ -41,7 +51,7 @@ For a personal installation across projects, append `-g`. Append `-y` to accept 
 
 ### Install without Node.js
 
-In Codex, ask the built-in installer:
+In Codex, use the built-in installer.
 
 ```text
 $skill-installer install https://github.com/UDPING/aura/tree/main/skills/aura
@@ -63,7 +73,10 @@ Invoke `$aura` in Codex or `/aura` in Claude Code. Describe what you want in ord
 
 | Mode | Example request |
 | --- | --- |
-| Create | Design a compact field recorder for a watch. Show recording, pause and interrupted save. Design only. |
+| Original | Create a ceramics product page. Show both capacities, actual prices, remaining stock and a working cart preview. |
+| Inspiration | Use the way the attached photographs frame the headline. Create a new composition for a field guide. |
+| Design only | Specify a compact watch recorder. Show recording, pause and interrupted save. |
+| Focused fix | Refine only the menu trigger. Check the translated label, press, keyboard focus and unchanged neighbors. |
 | Match | Match the attached screenshot in SwiftUI at 390 pt. Compare a render with the target and explain remaining differences. |
 | Redesign | Redesign this Rust desktop app. Keep shortcuts, selection, saved filters and navigation working. |
 | Redesign + Match | Bring the attached reference's typography and spacing to my Next.js booking flow. Keep the real data and prove retry still works. |
@@ -81,7 +94,7 @@ Open the [interactive comparison](skills/aura/references/dispatch.html) locally 
 
 Try “Rebuild this dashboard from scratch. Keep deep links, permissions, keyboard shortcuts and retry behavior. Compare the same task before and after.”
 
-The [reference collection](skills/aura/references/collection-c.md) adds 94 studies. [Motion graphics](skills/aura/references/sequence.md) continues the recordings through V30. The [control guide](skills/aura/references/controls.md) includes a [local picker](skills/aura/references/picker.html) in English, Turkish, Persian and Arabic. Open the HTML file locally with `#retry` to simulate a failed save. See [localization](skills/aura/references/locale.md) and the [18-part review](skills/aura/references/review.md) for test cases.
+The [reference collection](skills/aura/references/collection-c.md) adds 94 studies. [Motion graphics](skills/aura/references/sequence.md) continues the recordings through V30. The [control guide](skills/aura/references/controls.md) includes a [local picker](skills/aura/references/picker.html) in English, Turkish, Persian and Arabic. Open the HTML file locally with `#retry` to simulate a failed save. See [localization](skills/aura/references/locale.md) and the [30-dimension review](skills/aura/references/review.md) for test cases.
 
 ## Editing a generic design
 
@@ -109,11 +122,12 @@ The skill works without these tools. For local analysis, use Python 3 and Pillow
 ```sh
 python3 -m pip install "Pillow>=9.1"
 python3 scripts/proof.py target.png render.png --diff -o comparison.png
+python3 scripts/proof.py before.png preview.png --diff --fixed 0 0 320 56 -o stable-header.png
 python3 scripts/contrast.py 151516 --background FFAF57
 python3 scripts/motion.py demo.mp4 --window 1.0 2.2 -o switch.png
 ```
 
-Use equal-sized captures for the overlay and difference map. See [visual inspection](skills/aura/references/inspection.md) for crops, thresholds and interpreting differences.
+Use equal-sized captures for the overlay and difference map. For a fixed header, adjust the sample bounds to your capture. A changed designated region returns 1 and invalid inputs return 2. Choose a new output path on each run. See [visual inspection](skills/aura/references/inspection.md) for crops, thresholds and interpreting differences.
 
 The [calibration guide](skills/aura/references/finish.md) includes timing studies, icon geometry, lighting, and contrast checks over variable backgrounds. Open [Opal](skills/aura/references/lamp.html) locally to try the controls, interrupt a transition or change the light color.
 
@@ -121,4 +135,21 @@ The [calibration guide](skills/aura/references/finish.md) includes timing studie
 
 ## Reference material
 
-Aura indexes 202 still-image entries and 30 recordings, including repeated designs. The first 108 stills and 15 recordings have study boards. The next 94 stills and 15 recordings have text studies. Original videos are excluded. Third-party designs, marks and artwork belong to their respective owners. Use the boards for study. No rights to reuse third-party artwork in shipped products are granted here.
+The [catalog](skills/aura/references/index.md) covers 202 still entries and 30 design recordings. Read [A and B studies](skills/aura/references/board-study.md), [C source samples](skills/aura/references/samples.md) and [motion evidence](skills/aura/references/timeline.md) by ID. Three pairs repeat compositions. A and B have reduced boards, V01–15 have selected frame strips and other entries have text studies. Original videos are excluded. See [external research](skills/aura/references/fieldwork.md) for live comparisons and evidence limits.
+
+Third-party designs, marks and artwork belong to their respective owners. Study boards do not grant rights to ship the underlying artwork. For new sources follow [intake and comparison](skills/aura/references/inspection.md#learn-from-a-new-batch), keep the private source inventory outside the package and preserve prior IDs. Extend the expected ID ranges and paired records in [the catalog check](tests/check.py) when adding studies. Update the counts here and in the index. Check the new records against the source before relying on the automated checks.
+
+## Verify a checkout
+
+Run these commands from the repository root. The first check uses Python 3.9+ without additional dependencies. The proof regression tests use Pillow. Run browser checks with Playwright, axe-core and both browser engines available to Node. These dependencies are for maintainers only.
+
+```sh
+npx skills add . --skill aura --list
+python3 tests/check.py
+python3 tests/proof.py
+npm install --no-save --package-lock=false playwright axe-core
+npx playwright install chromium webkit
+node tests/examples.cjs
+```
+
+For a separate project installation, pass its installed skill directory to `python3 tests/check.py` and `node tests/examples.cjs`. Set `CHROME` to an installed Chromium channel such as `chrome` or `WEBKIT` to a matching Playwright WebKit executable when necessary. The browser checks exercise four dispatch layouts, four picker languages, keyboard and simulated touch, retry, chart alignment, lighting interruption and automated accessibility checks. They cannot establish device performance or screen-reader usability. See [evaluation scenarios](tests/scenarios.md) for design and behavior trials.

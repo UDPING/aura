@@ -2,6 +2,8 @@
 
 Use for a blank canvas, a fidelity brief or a result that feels interchangeable. For a small fix, go directly to the relevant comparison. IDs refer to [A](atlas.md), [B](stills.md) and [video](motion.md).
 
+For original briefs use the [art and content brief](artwork.md) to compare alternatives before investing in assets. For reproduction go straight to [the matching workflow](match.md).
+
 ## Start with a concrete moment
 
 Write a short internal brief using real nouns. For example, “A runner glances down during an interval to see when to recover. The countdown must survive motion and glare. Stopping by accident would lose a lap.” This implies a large time, an unmistakable stage, one-handed pause and a protected finish. It says nothing about a dark theme or a ring.

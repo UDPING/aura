@@ -73,7 +73,7 @@ These full-frame windows complement the [motion boards](motion.md). Times are ro
 | V06 | 1.5–2.4 | 1.867 / 1.933 / 1.967 | The empty shell lasts briefly. Retain confirmation through the handoff. |
 | V07 | 1.7–2.6 | 1.783 / 2.083 / 2.350 | Tick fan and number change around a fixed axis. |
 | V08 | 0–1.8 | 0.200 / 0.967 / 1.733 | Several motifs run at once. Crop one before evaluating its rhythm. |
-| V09 | 9–10.5 | 9.343 / 9.543 / 10.010 | Narrowest silhouette separates the waiting illustration from the success mark. |
+| V09 | 9–10.5 | 9.343 / 9.543 / 10.010 | Panels are still narrowing at the midpoint. Check later frames for the handoff to the success mark. |
 | V10 | 1–2.2 | 1.333 / 1.400 / 1.533 | Selector and price move during a short burst. Verify billing text after it. |
 | V11 | 3–4 | 3.400 / 3.467 / 3.667 | Underlying artwork is visible while the outgoing card is still readable. |
 | V12 | 0–1.7 | 0.400 / 0.667 / 1.033 | The framing corners separate from the collapsing code. |

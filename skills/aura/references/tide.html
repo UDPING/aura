@@ -5,16 +5,16 @@
 <title>Moonrise · Tide study</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050910;color:#f3f6ff;font:16px/1.35 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:24px 12px;color-scheme:dark}
+body{margin:0;background:#050910;color:#f3f6ff;font:1rem/1.35 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:24px 12px;color-scheme:dark}
 main{width:min(100%,480px);background:#0b1524;border-radius:32px;overflow:hidden;box-shadow:0 24px 72px #0008,inset 0 0 0 1px #ffffff12}
 header{position:relative;background:#0b1425}
 canvas{display:block;width:100%;aspect-ratio:1.55}
-h1{font-size:clamp(22px,6vw,32px);font-weight:550;letter-spacing:-.04em;margin:0;padding:26px 6% 0}
+h1{font-size:clamp(1.375rem,6vw,2rem);font-weight:550;letter-spacing:-.04em;margin:0;padding:26px 6% 0}
 p{margin:0;color:#bdcce1;font-size:.88rem}
 header p{padding:4px 6% 0}
-section{padding:0 6% 24px}
+section{padding:0 6% 24px;container-type:inline-size}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-output{font-variant-numeric:tabular-nums;font-size:clamp(46px,13vw,68px);letter-spacing:-.06em;line-height:1.15;font-weight:450}
+output{font-variant-numeric:tabular-nums;font-size:clamp(2.875rem,13vw,4.25rem);letter-spacing:-.06em;line-height:1.15;font-weight:450}
 small{font-size:.46em;color:#bbd1e8;letter-spacing:0}
 #direction{font-size:1.05rem;color:#ffc591;font-weight:550}
 #clock{display:block;font-variant-numeric:tabular-nums;text-align:right;font-size:1.2rem}
@@ -24,10 +24,18 @@ input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;
 input::-webkit-slider-thumb{appearance:none;width:1px;height:44px;background:transparent}
 input::-moz-range-thumb{width:1px;border:none;background:transparent}
 :focus-visible{outline:3px solid #ffc591;outline-offset:4px}
-.axis{color:#c1d1e5;font-size:.8rem;margin:6px 0 24px}
-button{color:inherit;background:#18283d;border:1px solid #34455d;flex:1;min-height:54px;border-radius:17px;font:inherit;cursor:pointer;padding:9px 10px;transition:background .16s,transform .12s}
+.axis{display:grid;grid-template-columns:0 25% 50% 25% 0;gap:0;justify-items:center;align-items:center;color:#c1d1e5;font-size:.8rem;font-variant-numeric:tabular-nums;margin:6px 0 24px;white-space:nowrap}
+.axis span:first-child{justify-self:start;grid-column:1}
+.axis span:nth-child(2){grid-column:2;justify-self:end;transform:translateX(50%)}
+.axis span:nth-child(3){grid-column:3}
+.axis span:nth-child(4){grid-column:4;justify-self:start;transform:translateX(-50%)}
+.axis span:last-child{justify-self:end;grid-column:5}
+@container (width < 16rem){.axis span:nth-child(even){display:none}}
+@container (width < 8rem){.axis span:nth-child(3){display:none}}
+@container (width < 13rem){button{flex-basis:100%}}
+button{color:inherit;background:#18283d;border:1px solid #34455d;flex:1;min-height:54px;border-radius:17px;font:inherit;cursor:pointer;padding:9px 10px;transition:border-color .12s}
 button:hover{background:#263e57}
-button:active{transform:scale(.97)}
+button:active{border-color:currentColor}
 button[aria-pressed=true]{background:#adcfff;color:#0b1524}
 footer{text-align:center;color:#afc0d8;font-size:.8rem;margin-top:18px}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
@@ -45,9 +53,9 @@ footer{text-align:center;color:#afc0d8;font-size:.8rem;margin-top:18px}
 <path id="curve" stroke="#addaff" stroke-width="2.5" fill="none"/>
 <g id="index"><path d="M0 0V112" stroke="#ffc591" stroke-width="2"/><circle r="6" fill="#ffc591" stroke="#0b1524" stroke-width="2"/></g>
 </svg>
-<input type="range" min="0" max="720" step="5" value="240" id="time" aria-label="Time of evening">
+<input type="range" min="0" max="720" step="5" value="240" id="time" aria-label="Time from 15:00 to 03:00 the next day">
 </div>
-<div class="row axis" aria-hidden="true"><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span><span>03:00</span></div>
+<div class="axis" aria-hidden="true"><span>15:00</span><span>18:00</span><span>21:00</span><span>00:00</span><span>03:00</span></div>
 <div class="row"><button data-time="120">Low · 17:00</button><button data-time="480">High · 23:00</button></div>
 <footer>Drag the chart or use arrow keys · Simulated data</footer>
 </section>
@@ -132,7 +140,7 @@ function render(){
  $('output').innerHTML=v+'<small> m</small>'
  $('#clock').textContent=stamp
  $('#direction').textContent=state
- slider.setAttribute('aria-valuetext',stamp+', '+v+' meters, '+state)
+ slider.setAttribute('aria-valuetext',stamp+(t>=540?' next day':'')+', '+v+' meters, '+state.replace(/^[↗↘] /,''))
  $('#index').setAttribute('transform','translate('+t/2+' 0)')
  $('#index circle').setAttribute('cy',y(t))
  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.time===t))

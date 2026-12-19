@@ -46,3 +46,20 @@ For close matches, use the crop command with your own x, y, width and height in 
 For [Moonrise Bay](tide.html), compare low and high. The waterline, reflection, number, cursor, status and selected button should change. The title, button bounds and chart axes should stay put. Drag through midnight and verify the time wraps without the cursor jumping. The moon leads at a glance, appropriate for an atmospheric study. A working tide table would instead lead with time and height and use less artwork.
 
 Fix the most consequential discrepancy first. Repeat the same capture. A faithful implementation can have small pixel differences from type rasterization. A visually close implementation can still fail if a hit area, amount, unit or recovery path is wrong.
+
+## Learn from a new batch
+
+1. Inventory every supplied item by stable ID. Separate current state, explicit target, inspiration and presentation mockup. Keep existing IDs when adding studies. Flag repeated exports and missing or unreadable items. State which originals, reduced boards, sampled video frames or adjacent frames were actually inspected. A contact sheet establishes broad relationships. Reopen source crops for measurements.
+2. For each distinct example, identify the user decision and trace the eye from the first salient element to the action. Locate the largest empty interval and the tightest related group. Check type, optical alignment, density, inset, silhouette, icon weight, color roles, contrast and material boundaries. Cite a specific region. Separate observation from estimates of fonts, dimensions, animation and behavior.
+3. Compare with the nearest earlier example and a counterexample. Extract a rule conditional on the task, a failure case and a way to test it. A formula or a state relationship usually transfers more reliably than screenshot pixels. For time-based work isolate the event from camera movement and inspect the before, handoff and settled result.
+4. Try the rule on a different product with a longer label, missing value, crowded state or reversed interaction. Revise it when it breaks. Record durable findings in the relevant guide when maintaining the skill. Keep source-specific detail in linked studies, omit private captures and identifiers, and avoid copying third-party art into an implementation.
+
+## Check an area that must stay still
+
+From the skill directory, use Python 3 with Pillow 9.1 or later. Compare the same data, dimensions, insets, text scale, scroll, color space and pointer position. Wait for fonts, remove unintended hover and freeze unrelated dynamic content in the fixture. Use new output names. These example capture-pixel bounds are for the 1320 × 936 dispatch demonstration with its default selection and a second detour preview. Measure your own before reuse.
+
+```sh
+python3 scripts/proof.py before.png preview.png --diff --fixed 0 0 1320 168 --fixed 68 332 735 390 -o stability.png
+```
+
+Each repeated `--fixed X Y W H` checks a full-capture region, incompatible with `--crop`. Exit 0 means no region exceeded the threshold. Exit 1 means at least one changed. Both write a proof and print JSON. Exit 2 indicates invalid arguments or unreadable inputs. A changed preview outside these regions is expected. A committed reroute should change the jobs region. Inspect the map rather than loosening the threshold to mask unexpected drift. Without Pillow, align screenshots on stationary anchors and alternate the views.

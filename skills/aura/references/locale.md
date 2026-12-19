@@ -22,6 +22,17 @@ Set language and direction at the correct root. Prefer leading/trailing constrai
 
 Isolate unknown text runs. In HTML use a language and direction on the document, bdi for embedded names, explicit LTR isolation for known codes and auto direction for unknown free text as appropriate. Use native bidi formatters elsewhere. Test a line like «مسیر R-204 (14:30)» with trailing punctuation, a negative amount, email and slash-separated ID. Verify copy, selection and spoken order. Keep the distinguishing part of similar IDs visible.
 
+## Exercise mixed-script search
+
+Open the [local dispatch picker](picker.html). Try the same queries before and after switching language. The fixture searches a name using that name’s language. It accepts localized digits for these dispatch codes and specific keyboard variants in names. Use product-specific equivalences for each field. Broad character folding is inappropriate when two identifiers must stay distinct.
+
+| Type | Expected result | Check |
+| --- | --- | --- |
+| `ipek` or `İPEK` | İpek · D-12 | Turkish dotted I still works in an Arabic shell. |
+| `IŞIK` or `ışık` | Işık · D-14 | Dotless ı remains distinct from i. |
+| `مالک` or `مالك` | مالك · D-13 | Match both keyboard variants of kaf while retaining the original name. |
+| `D-۱۲`, `D-١٢` or `d-12` | İpek · D-12 | Keep the accepted dispatch ID in its original left-to-right form. |
+
 ## Stress the whole flow
 
-Switch language with a menu open, unsaved text and an active selection. Preserve route, draft, IDs and logical focus. Remeasure anchors and update any cached layout, sorting and labels. Try long German-like expansion, joined scripts, short heights, text enlargement and keyboard overlap. Reflow price and action onto separate lines before truncating either. Compare the [picker](picker.html) in all four locales. Its route code and fixed 24-hour dispatch time illustrate isolated operational text.
+Switch language with a menu open, unsaved text and an active selection. Preserve route, draft, IDs and logical focus. Remeasure anchors and update any cached layout, sorting and labels. Try long German-like expansion, joined scripts, short heights, text enlargement and keyboard overlap. Reflow price and action onto separate lines before truncating either. In the picker, compare a narrow viewport with doubled text. The route switches from a horizontal path to a vertical one when the labels would fragment. Keep the code and fixed 24-hour dispatch time intact. Check that the long Arabic retry label can move to its own row without squeezing the name or splitting its ID.
